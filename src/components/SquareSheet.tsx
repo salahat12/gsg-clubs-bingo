@@ -60,7 +60,7 @@ export function SquareSheet({
   return (
     <Sheet open onClose={onClose} title={title}>
       <div className="space-y-5">
-        <p className="font-display text-xl font-semibold leading-snug">{square.criterion_text}</p>
+        <p dir="auto" className="font-display text-xl font-semibold leading-snug text-start">{square.criterion_text}</p>
 
         {square.criterion_rule === 'diff_university' && (
           <p className="rounded-lg border border-line-strong bg-surface-2 px-3 py-2 text-sm text-ink-muted">

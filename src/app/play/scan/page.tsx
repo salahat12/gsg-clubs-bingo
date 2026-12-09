@@ -283,7 +283,7 @@ function SquarePicker({
                 className="w-full rounded-lg border px-3 py-2.5 text-left text-[15px] leading-snug data-[sel=true]:border-accent data-[sel=true]:bg-accent-dim/30 border-line bg-surface-2 text-ink-muted hover:border-line-strong"
                 data-sel={selected === s.id}
               >
-                <span className={selected === s.id ? 'text-ink' : undefined}>{s.criterion_text}</span>
+                <span dir="auto" className={selected === s.id ? 'text-ink' : undefined}>{s.criterion_text}</span>
               </button>
             </li>
           ))}

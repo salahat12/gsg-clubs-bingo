@@ -252,12 +252,14 @@ function Tile({
 
       <span
         data-fit
+        dir="auto"
         aria-hidden="true"
         className={cx(
           // hyphens-auto only: `break-words` splits mid-word with no hyphen
           // ("hackatho / n"), which reads as a typo at 9px. Proper
           // hyphenation needs lang, which <html lang="en"> supplies.
-          'block h-full w-full overflow-hidden leading-[1.12] hyphens-auto',
+          // dir="auto" + text-start: Arabic criteria render right-to-left.
+          'block h-full w-full overflow-hidden leading-[1.12] hyphens-auto text-start',
           square.status === 'filled' || inLine ? 'text-ink' : 'text-ink-muted',
         )}
         style={{ fontSize: 11 }}
@@ -311,7 +313,7 @@ function ListRow({
           {Math.floor(square.idx / GRID) + 1}
         </span>
         <span className="flex-1 text-[15px] leading-snug">
-          <span className={square.status === 'empty' ? 'text-ink-muted' : 'text-ink'}>
+          <span dir="auto" className={cx('block text-start', square.status === 'empty' ? 'text-ink-muted' : 'text-ink')}>
             {square.criterion_text}
           </span>
           {square.status === 'filled' && square.filled_by_name && (

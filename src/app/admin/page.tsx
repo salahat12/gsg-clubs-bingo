@@ -279,7 +279,7 @@ function Console() {
                 className="flex w-full items-start gap-3 rounded-lg border border-line bg-surface px-3 py-2 text-left hover:border-line-strong"
               >
                 <span className="mt-0.5 w-6 shrink-0 text-right font-mono text-xs text-ink-faint">{c.position}</span>
-                <span className="flex-1 text-sm leading-snug">{c.text}</span>
+                <span dir="auto" className="flex-1 text-sm leading-snug text-start">{c.text}</span>
                 {c.rule !== 'honor' && (
                   <span className="mt-0.5 shrink-0 rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[10px] text-accent">
                     checked
@@ -444,6 +444,7 @@ function CriterionEditor({
         {({ id }) => (
           <textarea
             id={id}
+            dir="auto"
             value={text}
             rows={3}
             maxLength={300}
